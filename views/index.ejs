@@ -12,7 +12,13 @@
         <% users.forEach(user => {%>
         <li>
             ID: <%= user.id %>, Name: <%= user.firstName %> <%= user.lastName %>
+            <a href="/<%= user.id %>/update">Update</a>
         </li>
+
+        <form action="/<%= user.id %>/delete" method="POST">
+            <!-- note: inline onclick handler requires single quotes inside double quotes, or the statement breaks -->
+            <button type="submit" onclick="return confirm('are you sure you want to delete this user?')">Delete</button>
+        </form>
         <% }); %>
         <% } %>
     </ul>

@@ -1,0 +1,13 @@
+<% if(locals.errors) {%>
+    <ul>
+        <% errors.forEach((error) => {%>
+            <li><%= error.msg %></li>
+            <% }); %>
+    </ul>
+<% } %>
+
+<!-- 
+Created a "partial", which is a reusable 
+component that can be included in other view templates 
+with the "include" keyword
+-->
