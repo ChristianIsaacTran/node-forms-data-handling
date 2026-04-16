@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/index.css">
     <title><%= title %></title>
 </head>
 <body>
@@ -11,7 +12,7 @@
         <% if (locals.users) { %>
         <% users.forEach(user => {%>
         <li>
-            ID: <%= user.id %>, Name: <%= user.firstName %> <%= user.lastName %>
+            ID: <%= user.id %>, Name: <%= user.firstName %> <%= user.lastName %>, email: <%= user.email %>
             <a href="/<%= user.id %>/update">Update</a>
         </li>
 

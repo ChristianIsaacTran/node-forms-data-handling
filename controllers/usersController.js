@@ -35,10 +35,10 @@ exports.usersCreatePost = [
         }
 
         // matchedData() is used to extract the data WITH sanitation added to it
-        const {firstName, lastName} = matchedData(req);
+        const {firstName, lastName, email} = matchedData(req);
 
         // add user to usersStorage then redirect user back to root
-        usersStorage.addUser({firstName, lastName});
+        usersStorage.addUser({firstName, lastName, email});
         res.redirect("/");
     }
 ];
@@ -94,10 +94,10 @@ exports.usersUpdatePost = [
         }
 
         // get matchedData from form submission
-        const {firstName, lastName} = matchedData(req);
+        const {firstName, lastName, email} = matchedData(req);
 
         // update the user in the usersStorage instance
-        usersStorage.updateUser(req.params.id, {firstName, lastName});
+        usersStorage.updateUser(req.params.id, {firstName, lastName, email});
         res.redirect("/");
 
     }
