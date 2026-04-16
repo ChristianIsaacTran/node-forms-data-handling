@@ -95,7 +95,6 @@ exports.usersUpdatePost = [
                 title: "Update user",
                 user: user,
                 errors: errors.array(),
-                prevInput: req.body,
             });
         }
 
