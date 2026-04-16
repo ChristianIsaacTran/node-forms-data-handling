@@ -34,6 +34,11 @@
         value="<%=user.email %>"
         required
       />
+      <% if(user.age) { %>
+        <label for="age">Age: </label>
+        <input type="text" name="age" id="age" value="<%= user.age%>" required>
+      <% } %>
+
       <button type="submit">Update User</button>
     </form>
     <a href="/">Back to home</a>

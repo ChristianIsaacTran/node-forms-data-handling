@@ -12,7 +12,12 @@
         <% if (locals.users) { %>
         <% users.forEach(user => {%>
         <li>
+            
+
             ID: <%= user.id %>, Name: <%= user.firstName %> <%= user.lastName %>, email: <%= user.email %>
+            <% if(user.age){  %>
+               age: <%= user.age %>
+            <%  } %>
             <a href="/<%= user.id %>/update">Update</a>
         </li>
 

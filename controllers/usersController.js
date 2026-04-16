@@ -6,6 +6,7 @@ const {body, validationResult, matchedData} = require("express-validator");
 const alphaErr = "must only contain letters";
 const lengthErr = "must be between 1 and 10 characters";
 const emailErr = "must be a valid email address with an @ separating email and email provider. Ex: something@gmail.com";
+const ageErr = "must be valid number (integer) value between 18 to 120";
 
 const validateUser = [
     body("firstName").trim()
@@ -16,7 +17,8 @@ const validateUser = [
     .isLength({min: 1, max: 10}).withMessage(`Last name ${lengthErr}`),
     body("email").trim()
     .isEmail().withMessage(`Email ${emailErr}`),
-    
+    body("age").optional({values: "falsy"}).trim()
+    .isInt({min: 18, max: 120}).withMessage(`Age ${ageErr}`),
 ];
 
 exports.usersCreatePost = [
@@ -31,14 +33,15 @@ exports.usersCreatePost = [
             return res.status(400).render("createUser", {
                 title: "Create user",
                 errors: errors.array(),
+                prevInput: req.body, //used to repopulate input fields with previous input upon error
             });
         }
 
         // matchedData() is used to extract the data WITH sanitation added to it
-        const {firstName, lastName, email} = matchedData(req);
+        const {firstName, lastName, email, age} = matchedData(req);
 
         // add user to usersStorage then redirect user back to root
-        usersStorage.addUser({firstName, lastName, email});
+        usersStorage.addUser({firstName, lastName, email, age});
         res.redirect("/");
     }
 ];
@@ -52,8 +55,10 @@ exports.usersListGet = (req, res) => {
 };
 
 exports.usersCreateGet = (req, res) => {
+    console.log(req.body);
     res.render("createUser", {
         title: "Create user",
+        prevInput: undefined,
     });
 };
 
@@ -90,14 +95,15 @@ exports.usersUpdatePost = [
                 title: "Update user",
                 user: user,
                 errors: errors.array(),
+                prevInput: req.body,
             });
         }
 
         // get matchedData from form submission
-        const {firstName, lastName, email} = matchedData(req);
+        const {firstName, lastName, email, age} = matchedData(req);
 
         // update the user in the usersStorage instance
-        usersStorage.updateUser(req.params.id, {firstName, lastName, email});
+        usersStorage.updateUser(req.params.id, {firstName, lastName, email, age});
         res.redirect("/");
 
     }
