@@ -18,6 +18,9 @@
             <% if(user.age){  %>
                age: <%= user.age %>
             <%  } %>
+            <% if(user.bio) { %>
+                bio: <%= user.bio %>
+            <% } %>
             <a href="/<%= user.id %>/update">Update</a>
         </li>
 

@@ -38,6 +38,10 @@
         <label for="age">Age: </label>
         <input type="text" name="age" id="age" value="<%= user.age%>" required>
       <% } %>
+      <% if(user.bio) { %>
+        <label for="bio">Bio (optional): </label>
+        <textarea name="bio" id="bio"><%= user.bio %></textarea>
+      <% } %>
 
       <button type="submit">Update User</button>
     </form>

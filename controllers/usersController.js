@@ -7,6 +7,7 @@ const alphaErr = "must only contain letters";
 const lengthErr = "must be between 1 and 10 characters";
 const emailErr = "must be a valid email address with an @ separating email and email provider. Ex: something@gmail.com";
 const ageErr = "must be valid number (integer) value between 18 to 120";
+const bioLengthErr = "must not exceed 200 characters"
 
 const validateUser = [
     body("firstName").trim()
@@ -19,6 +20,8 @@ const validateUser = [
     .isEmail().withMessage(`Email ${emailErr}`),
     body("age").optional({values: "falsy"}).trim()
     .isInt({min: 18, max: 120}).withMessage(`Age ${ageErr}`),
+    body("bio").optional({values: "falsy"}).trim()
+    .isLength({max: 200}).withMessage(`Bio ${bioLengthErr}`),
 ];
 
 exports.usersCreatePost = [
@@ -38,10 +41,10 @@ exports.usersCreatePost = [
         }
 
         // matchedData() is used to extract the data WITH sanitation added to it
-        const {firstName, lastName, email, age} = matchedData(req);
+        const {firstName, lastName, email, age, bio} = matchedData(req);
 
         // add user to usersStorage then redirect user back to root
-        usersStorage.addUser({firstName, lastName, email, age});
+        usersStorage.addUser({firstName, lastName, email, age, bio});
         res.redirect("/");
     }
 ];
@@ -99,10 +102,10 @@ exports.usersUpdatePost = [
         }
 
         // get matchedData from form submission
-        const {firstName, lastName, email, age} = matchedData(req);
+        const {firstName, lastName, email, age, bio} = matchedData(req);
 
         // update the user in the usersStorage instance
-        usersStorage.updateUser(req.params.id, {firstName, lastName, email, age});
+        usersStorage.updateUser(req.params.id, {firstName, lastName, email, age, bio});
         res.redirect("/");
 
     }

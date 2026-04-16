@@ -12,9 +12,9 @@ class UsersStorage {
     this.id = 0;
   }
 
-  addUser({ firstName, lastName, email, age = undefined }) {
+  addUser({ firstName, lastName, email, age = undefined, bio = undefined}) {
     const id = this.id;
-    this.storage[id] = { id, firstName, lastName, email, age };
+    this.storage[id] = { id, firstName, lastName, email, age, bio};
     this.id++;
   }
 
@@ -26,8 +26,8 @@ class UsersStorage {
     return this.storage[id];
   }
 
-  updateUser(id, { firstName, lastName, email, age = undefined}) {
-    this.storage[id] = {id, firstName, lastName, email, age};
+  updateUser(id, { firstName, lastName, email, age = undefined, bio = undefined}) {
+    this.storage[id] = {id, firstName, lastName, email, age, bio};
   }
 
   deleteUser(id) {

@@ -18,6 +18,8 @@
       <input type="email" name="email" id="email" value="<%= prevInput ? prevInput.email : "" %>" required />
       <label for="age">Age (optional): </label>
       <input type="text" name="age" id="age" value=" <%= prevInput ? prevInput.age : "" %>" />
+      <label for="bio">Bio (optional): </label>
+      <textarea name="bio" id="bio"><%= prevInput ? prevInput.bio : "" %></textarea>
       <button type="submit">Submit</button>
     </form>
     <a href="/">Back to home</a>
