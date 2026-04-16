@@ -14,4 +14,8 @@ usersRouter.post("/:id/update", usersController.usersUpdatePost);
 // delete users route
 usersRouter.post("/:id/delete", usersController.usersDeletePost);
 
+// search users route
+usersRouter.get("/search", usersController.searchGet);
+
+
 module.exports = usersRouter;
