@@ -8,6 +8,10 @@ const usersRouter = require("./routes/usersRouter");
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 
+// define static assets root directory and give it to the server
+const assetsPath = path.join(__dirname, "public"); //used node:path module to join current directory with "public"
+app.use(express.static(assetsPath)); //express.static() is a middleware function that defines to express where to find static assets
+
 // allows express to read form inputs
 app.use(express.urlencoded({ extended:true}));
 
