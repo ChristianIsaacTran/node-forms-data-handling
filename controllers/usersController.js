@@ -62,7 +62,7 @@ exports.usersCreatePost = [
 ];
 
 exports.usersListGet = (req, res) => {
-  // dynamically re-renders the index with the current array of users
+  //   renders the page with current array of users
   res.render("index", {
     title: "User list",
     users: usersStorage.getUsers(),
@@ -70,7 +70,6 @@ exports.usersListGet = (req, res) => {
 };
 
 exports.usersCreateGet = (req, res) => {
-  console.log(req.body);
   res.render("createUser", {
     title: "Create user",
     prevInput: undefined,
@@ -134,6 +133,19 @@ exports.usersDeletePost = (req, res) => {
 };
 
 exports.searchGet = (req, res) => {
-    res.render("search", {title: "Search User"});
+  if (Object.keys(req.query).length !== 0) {
+    const requestEmail = req.query.email;
+    const fullName = req.query.name;
+
+    const userFound = usersStorage.searchUser({ fullName, requestEmail });
+
+    // if a user is found successfully, then redner the results. if not found, render error message
+    if(userFound) {
+        return res.render("searchResults", {title: "Search Results", user: userFound, found: true});
+    } else {
+        return res.status(404).render("searchResults", {title: "Search Results", user: undefined, found: false});
+    }
+  }
+
+  res.render("search", { title: "Search User" });
 };
- 

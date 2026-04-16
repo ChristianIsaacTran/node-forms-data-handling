@@ -26,6 +26,25 @@ class UsersStorage {
     return this.storage[id];
   }
 
+  searchUser({fullName, requestEmail}){
+
+    const firstAndLast = fullName.trim().split(" ", 2); // sets split substring limit to 2 since I only want the first name and the last name 
+
+    // first and last name substrings from query params
+    const testFirst = firstAndLast[0];
+    const testLast = firstAndLast[1];
+        
+    // check if the searched user name and email match. If matched, return current user
+    for(const [id, user] of Object.entries(this.storage)) {
+        if(user.firstName === testFirst && user.lastName === testLast && user.email === requestEmail) {
+            return this.getUser(id);
+        }
+    }
+
+    // if no user is found, return null
+    return null;
+  }
+
   updateUser(id, { firstName, lastName, email, age = undefined, bio = undefined}) {
     this.storage[id] = {id, firstName, lastName, email, age, bio};
   }
